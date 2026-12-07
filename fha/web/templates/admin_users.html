@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block body %}
+<div class="card"><h2>Users and roles</h2>{% if err %}<p class="err">{{err}}</p>{% endif %}
+<table><tr><th>User</th><th>Name</th><th>Role</th><th>E-mail</th><th>Active</th></tr>{% for r in rows %}<tr><td>{{r.username}}</td><td>{{r.display}}</td><td>{{r.role}}</td><td>{{r.email or ''}}</td><td>{{'yes' if r.active else 'no'}}</td></tr>{% endfor %}</table></div>
+<div class="card"><h3>Add / update user</h3><form method="post"><input type="hidden" name="csrf" value="{{csrf}}">
+<input name="username" placeholder="username" required> <input name="display" placeholder="display name"> <input name="email" placeholder="work e-mail">
+<select name="role">{% for r in roles %}<option>{{r}}</option>{% endfor %}</select> <input name="password" type="password" placeholder="password (10+ chars)">
+<button name="action" value="save">Save</button> <button class="bad" name="action" value="deactivate">Deactivate</button></form></div>{% endblock %}

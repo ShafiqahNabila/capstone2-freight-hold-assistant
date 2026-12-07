@@ -1,0 +1,31 @@
+{% extends "base.html" %}{% block body %}
+<div class="card"><h2>Ticket #{{t.id}} <span class="st {{t.status.split()[0]}}">{{t.status}}</span></h2>
+{% if err %}<p class="err">{{err}}</p>{% endif %}
+<p><b>Customer message</b> <span class="small mut">(chat {{t.chat_id}}, customer {{t.party_id or 'NOT LINKED'}}, {{t.created_at}})</span></p>
+<blockquote style="border-left:3px solid var(--line);margin:0;padding:4px 12px">{{raw}}</blockquote>
+<p class="small mut">Stored and sent to the model only in masked form: <code>{{t.message_masked}}</code></p>
+<p class="small">Assigned to <b>{{t.assigned_to or 'nobody'}}</b>{% if t.job_no %} &middot; job <a href="/shipment?q={{t.job_no}}">{{t.job_no}}</a>{% endif %}
+{% if t.prompt_version %} &middot; prompt <code>{{t.prompt_version}}</code>{% endif %}{% if trace %} &middot; trace <code>{{trace.trace_id}}</code> {{trace.model}} {{trace.tokens_in}}/{{trace.tokens_out}} tok {{trace.latency_ms}} ms ({{trace.status}}){% endif %}</p>
+{% if t.manual_reason %}<p class="err">Manual reply needed: {{t.manual_reason}}</p>{% endif %}
+{% if t.approved_by %}<p class="ok">Approved by {{t.approved_by}} at {{t.approved_at}}{% if t.sent_at %}; sent {{t.sent_at}}{% endif %}.</p>
+{% if t.edit_diff %}<details><summary>What the reviewer changed</summary><pre class="small">{{t.edit_diff}}</pre></details>{% endif %}{% endif %}
+</div>
+{% if t.status in ('Pending review','Manual reply needed') and can('tickets.review') %}
+<div class="card"><h3>{% if t.draft %}Proposed reply - check every fact against the sources{% else %}Write a manual reply{% endif %}</h3>
+<form method="post" action="/tickets/{{t.id}}/approve"><input type="hidden" name="csrf" value="{{csrf}}">
+<textarea name="final_text">{{t.draft or ('Thank you for your message. Please contact your account handler at Selat Bestari Logistics so we can verify your details and help you.' if not t.party_id else '')}}</textarea>
+<p><button>Approve and send</button> <span class="small mut">Nothing is sent until you press this. Your name, the time and any edits are recorded.</span></p></form>
+<form method="post" action="/tickets/{{t.id}}/reject"><input type="hidden" name="csrf" value="{{csrf}}"><input name="reason" placeholder="reason" size=40> <button class="bad">Reject</button></form>
+{% if can('tickets.reassign') %}<form method="post" action="/tickets/{{t.id}}/reassign" style="margin-top:8px"><input type="hidden" name="csrf" value="{{csrf}}">Reassign to <select name="to">{% for o in ops %}<option>{{o}}</option>{% endfor %}</select> <button class="sec">Reassign</button></form>{% endif %}
+</div>{% endif %}
+{% if t.status in ('Sent','Rejected') and can('tickets.review') %}<form method="post" action="/tickets/{{t.id}}/close"><input type="hidden" name="csrf" value="{{csrf}}"><button class="sec">Close ticket</button></form>{% endif %}
+{% if srcs %}<div class="card"><h3>Sources for the draft</h3><table>
+{% for s in srcs %}<tr><td><span class="tag {{'warn' if s.type=='case_history' else ''}}">{{s.type}}</span></td>
+<td>{% if s.link %}<a href="{{s.link}}" target="_blank">{{s.label}}</a>{% else %}<span class="mono">{{s.id}}</span> {{s.ref}}{% endif %}
+{% for f in s.flags or [] %}<span class="tag bad">{{f}}</span>{% endfor %}</td><td class="small">{{s.text or s.title}}</td></tr>{% endfor %}</table>
+<p class="small mut">Closed cases are shown as history only - they are not rules and not evidence about this shipment.</p></div>{% endif %}
+{% if an %}{% include "_analysis.html" %}{% endif %}
+<div class="card"><h3>Audit trail</h3><table>{% for h in hist %}<tr><td class="small mono">{{h.ts}}</td><td>{{h.actor}}</td><td>{{h.action}}</td><td class="small mono">{{h.detail}}</td></tr>{% endfor %}</table></div>
+{% if can('reveal') %}<div class="card small"><b>Re-identify a token</b> (staff only, logged): <form id="rv" style="display:inline"><input name="token" placeholder="[PERSON_ab12cd34]"><input name="reason" placeholder="reason"><button class="sec">Reveal</button></form> <span id="rvo"></span>
+<script>document.getElementById('rv').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);f.append('csrf','{{csrf}}');const r=await fetch('/reveal',{method:'POST',body:f});const j=await r.json();document.getElementById('rvo').textContent=j.value||'?'}</script></div>{% endif %}
+{% endblock %}

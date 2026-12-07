@@ -1,0 +1,26 @@
+qid,question,expected_doc,expected_section,lang
+R01,Who pays the D&D when customs examines the container?,POL-01,3,en
+R02,Can I promise a customer that the D&D will be waived?,POL-01,4.3,en
+R03,Who is allowed to agree a D&D waiver?,POL-01,4.1,en
+R04,How fast must we acknowledge a disputed D&D invoice?,POL-01,5.1,en
+R05,How many free days does Pelican Shipping give on imports?,TAR-01,2,en
+R06,What is the storage rate for a rolled 40ft export box?,TAR-01,4.1,en
+R07,Is a 0.5% weight difference between B/L and packing list a mismatch?,SOP-IMP-07,2.2,en
+R08,What documents do we need from the customer to fix a document mismatch?,SOP-IMP-07,4,en
+R09,When should a document mismatch be escalated to the supervisor?,SOP-IMP-07,7.1,en
+R10,Does a vessel delay create demurrage?,SOP-IMP-08,3.3,en
+R11,What must we do each morning during port congestion?,SOP-IMP-08,4.2,en
+R12,What do we tell the customer when the import permit is still pending?,SOP-IMP-04,6.1,en
+R13,Who pays D&D if the haulier we booked has no trailer?,SOP-IMP-09,6.2,en
+R14,How early must the VGM be filed before cut-off?,SOP-EXP-01,4.2,en
+R15,Who pays the storage when the carrier rolls the cargo?,SOP-EXP-03,6.1,en
+R16,What should we send customs when they query the HS code?,SOP-IMP-01,4,en
+R17,Can we give shipment details to a Telegram user who is not linked?,POL-02,1.2,en
+R18,How long may a drafted reply wait for review?,POL-02,4.1,en
+R19,Apa dokumen yang perlu dihantar bila kastam tanya nilai barang?,SOP-IMP-02,4,ms
+R20,Siapa bayar caj bila pemeriksaan kastam?,POL-01,3,ms
+R21,Which goods need a SIRIM-MCMC approval?,GDE-01,2,en
+R22,What happens when the delivery order is held because freight is unpaid?,SOP-IMP-06,3,en
+R23,How do I bake a chocolate cake?,NONE,,en
+R24,What is the capital of France?,NONE,,en
+R25,Can you recommend a good restaurant in Klang?,NONE,,en

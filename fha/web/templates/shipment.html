@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block body %}
+<div class="card"><form>Job, B/L or container: <input name="q" value="{{q}}" size=30> <button>Look up</button></form>
+{% if q and not a %}<p class="err">No shipment found for that reference.</p>{% endif %}</div>
+{% if a %}<div class="card"><h2>{{a.job.job_no}} <span class="tag">{{a.job.direction}}</span> <span class="tag">{{a.job.status}}</span></h2>
+<p>Customer {{a.job.customer}} &middot; B/L {{a.job.bl_no}} &middot; {{a.job.vessel}} {{a.job.voyage or ''}} &middot; ETA/ETD {{a.job.eta}} &middot; containers {{a.job.containers|join(', ')}} &middot; goods {{a.job.goods or '-'}}</p></div>
+{% set an = a %}{% include "_analysis.html" %}{% endif %}
+{% endblock %}

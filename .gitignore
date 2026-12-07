@@ -1,0 +1,20 @@
+# secrets
+.env
+*.key
+# runtime data: databases, vault, OCR cache, index, uploads, redacted images, logs with data
+var/
+*.db
+*.db-wal
+*.db-shm
+# course data must never be published
+Capstone2_student/
+exports/
+company_files/
+*.eml
+*.pdf
+*.xlsx
+*.tar
+# python
+__pycache__/
+*.pyc
+.venv/

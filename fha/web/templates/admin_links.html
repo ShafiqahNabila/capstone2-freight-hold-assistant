@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block body %}
+<div class="card"><h2>Telegram chats linked to customers</h2>{% if err %}<p class="err">{{err}}</p>{% endif %}
+<p class="small mut">Link a chat only after verifying the person with the customer through a known channel (call-back to the account contact on file). Shipment details go only to linked chats.</p>
+<table><tr><th>Chat id</th><th>Customer</th><th>Linked by</th><th>When</th><th></th></tr>{% for l in links %}<tr><td class="mono">{{l.chat_id}}</td><td>{{l.party_id}}</td><td>{{l.linked_by}}</td><td class="small">{{l.linked_at}}</td>
+<td><form method="post"><input type="hidden" name="csrf" value="{{csrf}}"><input type="hidden" name="chat_id" value="{{l.chat_id}}"><button class="bad" name="action" value="unlink">Unlink</button></form></td></tr>{% endfor %}</table></div>
+<div class="card"><h3>Link a chat</h3><form method="post"><input type="hidden" name="csrf" value="{{csrf}}"><input name="chat_id" placeholder="chat id" required>
+<select name="party_id">{% for p in parties %}<option value="{{p.party_id}}">{{p.party_id}}</option>{% endfor %}</select>
+<input name="verification" placeholder="how verified (e.g. call-back 20/11)" size=30> <button name="action" value="link">Link</button></form>
+{% if props %}<h4>From the company contact list (not yet linked)</h4><table>{% for p in props %}<tr><td class="mono">{{p.chat_id}}</td><td>{{p.party_id}}</td>
+<td><form method="post"><input type="hidden" name="csrf" value="{{csrf}}"><input type="hidden" name="chat_id" value="{{p.chat_id}}"><input type="hidden" name="party_id" value="{{p.party_id}}"><input name="verification" placeholder="how verified"><button name="action" value="link">Verify &amp; link</button></form></td></tr>{% endfor %}</table>{% endif %}</div>{% endblock %}

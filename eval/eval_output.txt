@@ -1,0 +1,7 @@
+cause: strict 99%, lenient 100% (n=68) by difficulty {'easy': '32/32', 'medium': '19/19', 'hard': '17/17'}; evidence 100%; party 99%; timeline ordered 100%; 'not enough evidence' 7/7
+D&D: {'jobs_with_billed_dd': 58, 'amount_matches_billed': 58, 'invoice_emails': 39, 'chargeable_days_match_invoice': 39, 'containers_split': 97, 'split_adds_up': 97}
+mismatch: recall 80% precision 57% truth=['IM260001', 'IM260005', 'IM260065', 'IM260073', 'IM260097'] detected=['IM260001', 'IM260010', 'IM260036', 'IM260065', 'IM260073', 'IM260092', 'IM260097']
+documents: {'total': 495, 'linked': 425, 'scanned': 216, 'rotated_fixed': 13, 'low_ocr_quality': 43, 'id_card_copies_withheld': 9, 'bundles_split': 13}
+RAG semantic: hit@1 64% hit@3 82% MRR 0.72 no-match 3/3 superseded 0
+RAG keyword: hit@1 64% hit@3 73% MRR 0.682 no-match 3/3 superseded 0
+messages: 20/20 correct routing; drafts 9 manual 11; guard findings in drafts 0; 0.004s/msg

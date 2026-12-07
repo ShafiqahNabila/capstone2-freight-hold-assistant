@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block body %}
+<div class="grid"><div class="card"><h3>Tickets by status</h3><table>{% for r in by_status %}<tr><td>{{r.status}}</td><td>{{r.n}}</td></tr>{% endfor %}</table></div>
+<div class="card"><h3>Common causes</h3><table>{% for k,v in causes %}<tr><td>{{k}}</td><td>{{v}}</td></tr>{% endfor %}</table></div>
+<div class="card"><h3>Response time by approver</h3><table><tr><th>Approver</th><th>Approved</th><th>Avg minutes from message</th></tr>{% for r in resp %}<tr><td>{{r.approved_by}}</td><td>{{r.n}}</td><td>{{'%.1f'|format(r.mins or 0)}}</td></tr>{% endfor %}</table></div>
+<div class="card"><h3>Manual hand-over reasons</h3><table>{% for r in manual %}<tr><td class="small">{{r.manual_reason}}</td><td>{{r.n}}</td></tr>{% endfor %}</table></div></div>
+<div class="card"><h3>Who approved what</h3><table><tr><th>Ticket</th><th>Approver</th><th>When</th><th>Draft</th><th>Status</th></tr>{% for r in approvals %}<tr><td><a href="/tickets/{{r.id}}">#{{r.id}}</a></td><td>{{r.approved_by}}</td><td>{{r.approved_at}}</td><td>{{r.e}}</td><td>{{r.status}}</td></tr>{% endfor %}</table></div>
+{% endblock %}

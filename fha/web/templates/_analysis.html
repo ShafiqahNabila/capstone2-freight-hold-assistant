@@ -1,0 +1,19 @@
+{% set p = an.primary_cause %}
+<div class="card"><h3>Most likely cause</h3>
+{% if p %}<p><b>{{p.label}}</b> <span class="tag">{{p.strength}}</span> {% if p.open %}<span class="tag warn">open</span>{% else %}<span class="tag">resolved {{p.end}}</span>{% endif %}<br>
+since {{p.first}} &middot; responsible: <b>{{p.party}}</b> &middot; procedure {{p.sop}} &middot; evidence {{p.evidence|join(', ')}}</p>
+{% else %}<p class="err">Not enough evidence for a cause.</p>{% endif %}
+{% for b in an.other_causes %}<div class="small">Also: {{b.label}} ({{b.strength}}, evidence {{b.evidence|join(', ')}})</div>{% endfor %}
+{% for n in an.notes %}<div class="small" style="color:var(--warn)">&#9888; {{n}}</div>{% endfor %}</div>
+<div class="grid"><div class="card"><h3>Timeline</h3><table>{% for e in an.timeline %}<tr><td class="mono">{{e.date}}</td><td>{{e.event}}</td><td class="mono">{{e.evidence}}</td></tr>{% endfor %}</table></div>
+<div class="card"><h3>D&amp;D (calculated in code, TAR-01 v3 / POL-01 v2)</h3>
+{% set d = an.dd %}<table><tr><th>Container</th><th>Clock</th><th>Days</th><th>Free</th><th>Chg.</th><th>RM</th></tr>
+{% for c in d.containers %}<tr><td class="mono">{{c.cntr}} {{c.size}}'</td><td class="small">{{c.start or '-'}} &rarr; {{c.end or '-'}}<br>{{c.status}}</td><td>{{c.days}}</td><td>{{c.free}}</td><td>{{c.chargeable}}</td><td>{{'%.2f'|format(c.amount or 0)}}<div class="small mut">{{c.calc}}</div></td></tr>{% endfor %}
+<tr><th colspan=4>Total</th><th>{{d.total_chargeable_days}}</th><th>{{'%.2f'|format(d.total_amount)}}</th></tr></table>
+{% if d.split %}<h4>Split by cause and party</h4><table>{% for s in d.split %}<tr><td>{{s.label}}</td><td>{{s.party}}</td><td>{{s.days}} d</td><td>RM {{'%.2f'|format(s.amount)}}</td></tr>{% endfor %}</table>{% endif %}
+<p class="small mut">Billed D&amp;D in job system: RM {{'%.2f'|format(d.billed_dd)}}{% if d.billed_credits %}, credit {{d.billed_credits}}{% endif %}{% if d.billed_storage %}, storage {{d.billed_storage}}{% endif %}</p>
+{% if d.check %}<p class="err">{{d.check}}</p>{% endif %}
+{% for f in d.free_time %}<div class="small">{{f.cntr}}: free time until {{f.free_until}} ({{f.days_left}} days left)</div>{% endfor %}</div></div>
+<div class="card"><h3>Evidence</h3><table>{% for e in an.evidence %}<tr><td class="mono">{{e.id}}</td><td class="small">{{e.kind}}<br>{{e.date or ''}}</td><td class="small mono">{{e.ref}}</td>
+<td>{{e.text}}{% if e.conflict %}<div class="err small">{{e.conflict}}</div>{% endif %}{% if e.excerpt %}<details><summary class="small mut">masked text</summary><pre class="small" style="white-space:pre-wrap">{{e.excerpt}}</pre></details>{% endif %}</td></tr>{% endfor %}</table></div>
+{% if an.documents %}<div class="card"><h3>Documents linked to the job</h3><table>{% for d in an.documents %}<tr><td class="mono">{{d.doc_id}}</td><td>{{d.doc_type}}</td><td class="small">{{'OCR' if d.ocr else 'text'}}{% if d.rotated %}, rotated{% endif %}</td><td class="small">{{d.link_method}}</td><td class="small">{{d.flags}}</td></tr>{% endfor %}</table></div>{% endif %}

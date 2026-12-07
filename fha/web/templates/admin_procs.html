@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block body %}
+<div class="card"><h2>Procedure documents</h2>{% if msg %}<p class="ok">{{msg}}</p>{% endif %}
+<table><tr><th>Code</th><th>Version</th><th>Title</th><th>Effective</th><th>Status</th><th>File</th></tr>{% for r in regs %}<tr><td>{{r.doc_code}}</td><td>{{r.version}}</td><td>{{r.title}}</td><td>{{r.effective}}</td>
+<td>{% if r.status=='Current' %}<span class="tag">Current</span>{% else %}<span class="tag bad">{{r.status}} - not searched</span>{% endif %}</td><td><a href="/files/procedures/{{r.file}}" target="_blank">{{r.file}}</a></td></tr>{% endfor %}</table></div>
+<div class="card"><h3>Upload a new version</h3><form method="post" enctype="multipart/form-data"><input type="hidden" name="csrf" value="{{csrf}}">
+<input name="doc_code" placeholder="SOP-IMP-07" required> <input name="version" placeholder="4" size=4 required> <input name="title" placeholder="title" size=40>
+<input type="file" name="file" accept="application/pdf" required> <button>Upload &amp; re-index</button></form>
+<p class="small mut">PDF only (checked by content, max 10 MB). The new version becomes current; older versions are marked superseded and removed from search. Personal data is masked before indexing.</p></div>{% endblock %}

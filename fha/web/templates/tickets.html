@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block body %}
+<div class="card"><form>Status: <select name="status" onchange="this.form.submit()"><option value="">all</option>
+{% for s in statuses %}<option {% if s==status %}selected{% endif %}>{{s}}</option>{% endfor %}</select></form></div>
+<div class="card"><table><tr><th>#</th><th>Status</th><th>Job</th><th>Message (masked)</th><th>Assigned</th><th>Created</th><th></th></tr>
+{% for t in rows %}<tr><td><a href="/tickets/{{t.id}}">#{{t.id}}</a></td>
+<td><span class="st {{t.status.split()[0]}}">{{t.status}}</span>{% if t.status=='Pending review' and t.pending_since and t.pending_since<=cutoff %} <span class="tag bad">overdue</span>{% endif %}</td>
+<td>{{t.job_no or '-'}}</td><td>{{(t.message_masked or '')[:90]}}</td><td>{{t.assigned_to or '-'}}</td><td class="small mut">{{t.created_at}}</td>
+<td class="small">{{(t.manual_reason or '')[:60]}}</td></tr>{% else %}<tr><td colspan=7 class="mut">No tickets.</td></tr>{% endfor %}</table></div>
+{% endblock %}

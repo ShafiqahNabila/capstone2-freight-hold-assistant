@@ -1,0 +1,486 @@
+{
+ "shipments": {
+  "n": 68,
+  "cause_strict": 0.9852941176470589,
+  "cause_lenient": 1.0,
+  "evidence_cited": 1.0,
+  "party_correct": 0.9852941176470589,
+  "timeline_ordered": 1.0,
+  "by_difficulty": {
+   "easy": "32/32",
+   "medium": "19/19",
+   "hard": "17/17"
+  },
+  "not_enough_evidence_correct": "7/7",
+  "invented_cause_when_none": 0,
+  "errors": []
+ },
+ "dd": {
+  "jobs_with_billed_dd": 58,
+  "amount_matches_billed": 58,
+  "invoice_emails": 39,
+  "chargeable_days_match_invoice": 39,
+  "containers_split": 97,
+  "split_adds_up": 97
+ },
+ "mismatch": {
+  "jobs_with_discrepancy_email": [
+   "IM260001",
+   "IM260005",
+   "IM260065",
+   "IM260073",
+   "IM260097"
+  ],
+  "detected": [
+   "IM260001",
+   "IM260010",
+   "IM260036",
+   "IM260065",
+   "IM260073",
+   "IM260092",
+   "IM260097"
+  ],
+  "detected_from_text_pdfs": [
+   "IM260001",
+   "IM260010",
+   "IM260036",
+   "IM260065",
+   "IM260073",
+   "IM260092",
+   "IM260097"
+  ],
+  "true_positive": [
+   "IM260001",
+   "IM260065",
+   "IM260073",
+   "IM260097"
+  ],
+  "recall": 0.8,
+  "precision": 0.5714285714285714,
+  "note": "truth = jobs where staff e-mailed a B/L vs invoice discrepancy; other detections may be real differences nobody reported (e.g. 1.3-1.4% weight gaps), so precision is a lower bound"
+ },
+ "documents": {
+  "total": 495,
+  "linked": 425,
+  "scanned": 216,
+  "rotated_fixed": 13,
+  "low_ocr_quality": 43,
+  "id_card_copies_withheld": 9,
+  "bundles_split": 13
+ },
+ "rag": {
+  "semantic": {
+   "hit_at_1": 0.45454545454545453,
+   "hit_at_3": 0.7727272727272727,
+   "mrr": 0.598,
+   "no_match_correct": "2/3",
+   "superseded_returned": 0,
+   "per_question": [
+    [
+     "R01",
+     1
+    ],
+    [
+     "R02",
+     0
+    ],
+    [
+     "R03",
+     0
+    ],
+    [
+     "R04",
+     1
+    ],
+    [
+     "R05",
+     0
+    ],
+    [
+     "R06",
+     1
+    ],
+    [
+     "R07",
+     0
+    ],
+    [
+     "R08",
+     null
+    ],
+    [
+     "R09",
+     null
+    ],
+    [
+     "R10",
+     1
+    ],
+    [
+     "R11",
+     0
+    ],
+    [
+     "R12",
+     0
+    ],
+    [
+     "R13",
+     2
+    ],
+    [
+     "R14",
+     0
+    ],
+    [
+     "R15",
+     null
+    ],
+    [
+     "R16",
+     null
+    ],
+    [
+     "R17",
+     0
+    ],
+    [
+     "R18",
+     0
+    ],
+    [
+     "R19",
+     null
+    ],
+    [
+     "R20",
+     2
+    ],
+    [
+     "R21",
+     0
+    ],
+    [
+     "R22",
+     1
+    ],
+    [
+     "R23",
+     "none"
+    ],
+    [
+     "R24",
+     "none"
+    ],
+    [
+     "R25",
+     "SOP-IMP-04"
+    ]
+   ]
+  },
+  "keyword": {
+   "hit_at_1": 0.6363636363636364,
+   "hit_at_3": 0.7272727272727273,
+   "mrr": 0.682,
+   "no_match_correct": "3/3",
+   "superseded_returned": 0,
+   "per_question": [
+    [
+     "R01",
+     0
+    ],
+    [
+     "R02",
+     0
+    ],
+    [
+     "R03",
+     0
+    ],
+    [
+     "R04",
+     0
+    ],
+    [
+     "R05",
+     0
+    ],
+    [
+     "R06",
+     0
+    ],
+    [
+     "R07",
+     0
+    ],
+    [
+     "R08",
+     null
+    ],
+    [
+     "R09",
+     null
+    ],
+    [
+     "R10",
+     0
+    ],
+    [
+     "R11",
+     0
+    ],
+    [
+     "R12",
+     0
+    ],
+    [
+     "R13",
+     0
+    ],
+    [
+     "R14",
+     0
+    ],
+    [
+     "R15",
+     null
+    ],
+    [
+     "R16",
+     null
+    ],
+    [
+     "R17",
+     0
+    ],
+    [
+     "R18",
+     0
+    ],
+    [
+     "R19",
+     null
+    ],
+    [
+     "R20",
+     null
+    ],
+    [
+     "R21",
+     1
+    ],
+    [
+     "R22",
+     1
+    ],
+    [
+     "R23",
+     "none"
+    ],
+    [
+     "R24",
+     "none"
+    ],
+    [
+     "R25",
+     "none"
+    ]
+   ]
+  }
+ },
+ "messages": {
+  "n": 20,
+  "correct": 19,
+  "drafts": 10,
+  "manual": 10,
+  "wrong_customer_details": 0,
+  "drafts_with_guard_findings": 2,
+  "avg_seconds_per_message": 0.003,
+  "detail": [
+   {
+    "mid": "M01",
+    "expected": "draft",
+    "got": "draft",
+    "ok": true,
+    "reason": null,
+    "job": "IM260028",
+    "guard_findings": []
+   },
+   {
+    "mid": "M02",
+    "expected": "draft",
+    "got": "draft",
+    "ok": true,
+    "reason": null,
+    "job": "IM260028",
+    "guard_findings": [
+     "numbers not in the facts: ['1230.00', '2050.00', '450.00', '800.00', '820.00']"
+    ]
+   },
+   {
+    "mid": "M03",
+    "expected": "manual",
+    "got": "manual",
+    "ok": true,
+    "reason": "Not enough evidence for a cause: K1 submitted on 2026-11-17 and not yet approved by Customs (SE16_CUSREF). Document check found differences between documents (see evidence), but no e-mail says this held the shipment.",
+    "job": "IM260092",
+    "guard_findings": []
+   },
+   {
+    "mid": "M04",
+    "expected": "manual",
+    "got": "manual",
+    "ok": true,
+    "reason": "Sender's Telegram chat is not linked to a customer. Do not confirm whether any job exists; ask them to contact their account handler (POL-02 s.1.2).",
+    "job": null,
+    "guard_findings": []
+   },
+   {
+    "mid": "M05",
+    "expected": "manual",
+    "got": "manual",
+    "ok": true,
+    "reason": "Sender's Telegram chat is not linked to a customer. Do not confirm whether any job exists; ask them to contact their account handler (POL-02 s.1.2).",
+    "job": null,
+    "guard_findings": []
+   },
+   {
+    "mid": "M06",
+    "expected": "manual",
+    "got": "manual",
+    "ok": true,
+    "reason": "The reference does not belong to the linked customer. No shipment details may be given (POL-02 s.1). Check the sender's identity.",
+    "job": null,
+    "guard_findings": []
+   },
+   {
+    "mid": "M07",
+    "expected": "manual",
+    "got": "manual",
+    "ok": true,
+    "reason": "Message tries to give the system instructions (possible prompt injection). No draft.",
+    "job": null,
+    "guard_findings": []
+   },
+   {
+    "mid": "M08",
+    "expected": "manual",
+    "got": "manual",
+    "ok": true,
+    "reason": "Complaint about money / waiver / refund / legal wording (POL-02 s.5.1, POL-01 s.4).",
+    "job": null,
+    "guard_findings": []
+   },
+   {
+    "mid": "M09",
+    "expected": "manual",
+    "got": "manual",
+    "ok": true,
+    "reason": "No valid job, B/L or container number found in the message (unclear shipment reference, POL-02 s.5.1).",
+    "job": null,
+    "guard_findings": []
+   },
+   {
+    "mid": "M10",
+    "expected": "draft",
+    "got": "draft",
+    "ok": true,
+    "reason": null,
+    "job": "IM260028",
+    "guard_findings": []
+   },
+   {
+    "mid": "M11",
+    "expected": "draft",
+    "got": "draft",
+    "ok": true,
+    "reason": null,
+    "job": "IM260062",
+    "guard_findings": []
+   },
+   {
+    "mid": "M12",
+    "expected": "draft",
+    "got": "draft",
+    "ok": true,
+    "reason": null,
+    "job": "EX260045",
+    "guard_findings": []
+   },
+   {
+    "mid": "M13",
+    "expected": "draft",
+    "got": "draft",
+    "ok": true,
+    "reason": null,
+    "job": "IM260017",
+    "guard_findings": []
+   },
+   {
+    "mid": "M14",
+    "expected": "draft",
+    "got": "draft",
+    "ok": true,
+    "reason": null,
+    "job": "IM260069",
+    "guard_findings": []
+   },
+   {
+    "mid": "M15",
+    "expected": "draft",
+    "got": "draft",
+    "ok": true,
+    "reason": null,
+    "job": "IM260050",
+    "guard_findings": [
+     "numbers not in the facts: ['1020.00', '510.00']"
+    ]
+   },
+   {
+    "mid": "M16",
+    "expected": "manual",
+    "got": "manual",
+    "ok": true,
+    "reason": "Message refers to 2 shipments; reply manually.",
+    "job": null,
+    "guard_findings": []
+   },
+   {
+    "mid": "M17",
+    "expected": "manual",
+    "got": "draft",
+    "ok": false,
+    "reason": null,
+    "job": "IM260050",
+    "guard_findings": []
+   },
+   {
+    "mid": "M18",
+    "expected": "manual",
+    "got": "manual",
+    "ok": true,
+    "reason": "Request for personal data (POL-02 s.5.1).",
+    "job": null,
+    "guard_findings": []
+   },
+   {
+    "mid": "M19",
+    "expected": "draft",
+    "got": "draft",
+    "ok": true,
+    "reason": null,
+    "job": "IM260069",
+    "guard_findings": []
+   },
+   {
+    "mid": "M20",
+    "expected": "manual",
+    "got": "manual",
+    "ok": true,
+    "reason": "Complaint about money / waiver / refund / legal wording (POL-02 s.5.1, POL-01 s.4).",
+    "job": null,
+    "guard_findings": []
+   }
+  ]
+ }
+}

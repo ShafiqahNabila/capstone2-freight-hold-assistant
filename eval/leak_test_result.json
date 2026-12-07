@@ -1,0 +1,25 @@
+{
+ "known": {
+  "name": 75,
+  "phone": 1157,
+  "email": 180,
+  "id_number": 37,
+  "bank": 84
+ },
+ "scanned": 3807,
+ "leaks": {
+  "name": 0,
+  "phone": 0,
+  "email": 0,
+  "id_number": 0,
+  "bank": 0
+ },
+ "where": {
+  "name": [],
+  "phone": [],
+  "email": [],
+  "id_number": [],
+  "bank": []
+ },
+ "penalty_points": 0
+}
