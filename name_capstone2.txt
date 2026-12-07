@@ -1,2 +1,2 @@
-Name: <your full name>
+Name: Wan Nurshafiqah Nabila
 Capstone 2 repository: https://github.com/ShafiqahNabila/capstone2-freight-hold-assistant
