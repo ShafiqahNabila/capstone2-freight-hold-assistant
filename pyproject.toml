@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "freight-hold-assistant"
+version = "1.0.0"
+description = "AI-assisted tool that explains sea-freight holds and D&D charges, with a privacy gateway"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+fha = ["web/templates/*.html", "web/static/*"]

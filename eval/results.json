@@ -295,7 +295,7 @@
   "manual": 11,
   "wrong_customer_details": 0,
   "drafts_with_guard_findings": 0,
-  "avg_seconds_per_message": 0.004,
+  "avg_seconds_per_message": 0.002,
   "detail": [
    {
     "mid": "M01",

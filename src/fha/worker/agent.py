@@ -119,7 +119,7 @@ def template_reply(a, intent, lang, procs):
               f"regarding your shipment {j['job_no']} (B/L {j['bl_no']}, container {cn}):")]
     ev = []
     if p:
-        txt = CUSTOMER_TEXT.get(p["cause"], (p["label"], p["label"]))[1 if ms else 0]
+        txt = CUSTOMER_TEXT.get(p["cause"], (p["label"], p["label"]))[1 if ms else 0].rstrip(".")
         when = p["first"] or "?"
         if p["resolved"]:
             lines.append((f"Sebab utama: {txt} (dari {when}, selesai {p['end']})." if ms else

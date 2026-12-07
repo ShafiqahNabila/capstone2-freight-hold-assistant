@@ -27,7 +27,7 @@ approved by a person and leave only through Telegram, to a verified chat.
 Not personal data (kept): container/B/L/job numbers, HS codes, amounts, dates, vessel names, company
 names of *Sdn Bhd* companies. Sole-proprietor names (e.g. "<person> Enterprise") **are** treated as personal.
 
-## 2. Privacy gateway (built: `fha/privacy/`)
+## 2. Privacy gateway (built: `src/fha/privacy/`)
 
 | Layer | What | How | Code |
 |---|---|---|---|
@@ -183,3 +183,12 @@ masked chunks are sent (`embed()` runs `assert_clean` on every chunk).
   Mayer Brown (25 Jul 2025) - https://www.mayerbrown.com/en/insights/publications/2025/07/from-legislative-reform-to-practical-guidance-key-amendments-to-malaysias-pdpa-and-the-launch-of-cross-border-transfer-guidelines
 * Second tranche (DPIA, Privacy by Design, profiling/ADM guidelines) - Rajah & Tann, https://www.rajahtannasia.com/viewpoints/launch-of-personal-data-protection-guideline-for-cross-border-data-transfers/
 * Official text: https://www.pdp.gov.my (check for updates before relying on this note).
+
+## 15. Development use of an AI coding assistant
+
+The prototype was built with an AI coding assistant (Claude, Anthropic). To build and test it, the course data zip
+(fictional, but treated as real personal data) was uploaded to the assistant's isolated cloud workspace during
+development, which is outside Malaysia. In a real project this would be a cross-border transfer of personal data and
+would need the same safeguards as section 5 (a processing agreement, no training on the data, deletion after use, a
+TIA) or, better, development on synthetic or masked data only. For this exercise it is disclosed here and in the
+README; the finished system itself sends no personal data to any model, and the repository contains no project data.

@@ -5,7 +5,7 @@ No secret has a default value in code. Copy .env.example to .env and fill it in.
 import os
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[2]   # repository root (src/fha/config.py -> ../..)
 
 
 def _load_dotenv(path: Path) -> None:

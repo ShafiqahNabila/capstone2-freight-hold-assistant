@@ -4,4 +4,4 @@ mismatch: recall 80% precision 57% truth=['IM260001', 'IM260005', 'IM260065', 'I
 documents: {'total': 495, 'linked': 425, 'scanned': 216, 'rotated_fixed': 13, 'low_ocr_quality': 43, 'id_card_copies_withheld': 9, 'bundles_split': 13}
 RAG semantic: hit@1 64% hit@3 82% MRR 0.72 no-match 3/3 superseded 0
 RAG keyword: hit@1 64% hit@3 73% MRR 0.682 no-match 3/3 superseded 0
-messages: 20/20 correct routing; drafts 9 manual 11; guard findings in drafts 0; 0.004s/msg
+messages: 20/20 correct routing; drafts 9 manual 11; guard findings in drafts 0; 0.002s/msg
