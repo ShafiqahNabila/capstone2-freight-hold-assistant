@@ -1,6 +1,6 @@
 # Freight Hold Assistant - "Why is my container held?"
 
-**Capstone 2 - Selat Bestari Logistics (fictional), Port Klang.** Author: `<Your Full Name>`
+**Capstone 2 - Selat Bestari Logistics (fictional), Port Klang.** Author: `Wan Nurshafiqah Nabila binti Wan Masri`
 
 An AI-assisted tool on top of a display-only legacy job system. It explains **why a sea-freight
 shipment (import or export) is held, delayed or charged demurrage & detention**, with a timeline,
