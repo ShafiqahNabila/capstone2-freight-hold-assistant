@@ -23,7 +23,7 @@
 | 2:40 | Staff chatbot: *"Who pays D&D when customs examines the container?"* -> POL-01 s.3 with page link; *"what is overdue?"* | "Read-only chatbot with citations and role-scoped ticket answers." |
 | 2:55 | End | |
 
-Upload: on GitHub, edit README.md in the browser, drag the `.mp4` (max 100 MB) into the text where the
+Upload: on GitHub, edit README.md in the browser, drag the `.mp4` (max 10 MB on a free account; export at 720p, or use an unlisted YouTube link) into the text where the
 placeholder is; GitHub inserts a link that plays inline. Check it plays on the repository page.
 
 ## Live demo on questions you have not seen
