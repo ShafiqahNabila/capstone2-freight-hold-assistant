@@ -222,15 +222,21 @@ def tg(method, **params):
     return data["result"]
 
 
+def _offset_key():
+    """One read position per API base: the simulator and real Telegram number their
+    updates very differently, so switching between them must not reuse the other's offset."""
+    return "tg_offset:" + config.TELEGRAM_API_BASE.rstrip("/")
+
+
 def poll_once(con):
-    off = con.execute("SELECT v FROM kv WHERE k='tg_offset'").fetchone()
+    off = con.execute("SELECT v FROM kv WHERE k=?", (_offset_key(),)).fetchone()
     offset = int(off[0]) if off else 0
     ups = tg("getUpdates", offset=offset, timeout=config.TELEGRAM_POLL_TIMEOUT_S)
     n = 0
     for u in ups:
         if intake_update(con, u):
             n += 1
-        con.execute("INSERT OR REPLACE INTO kv VALUES('tg_offset',?)", (str(int(u["update_id"]) + 1),))
+        con.execute("INSERT OR REPLACE INTO kv VALUES(?,?)", (_offset_key(), str(int(u["update_id"]) + 1)))
     return n
 
 

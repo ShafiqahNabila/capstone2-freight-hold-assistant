@@ -28,7 +28,7 @@ from fha.worker import tickets as T  # noqa: E402
 con = db.connect()
 for t in ("tickets", "outbox", "telegram_updates", "cache"):
     con.execute(f"DELETE FROM {t}")
-con.execute("DELETE FROM kv WHERE k='tg_offset'")
+con.execute("DELETE FROM kv WHERE k LIKE 'tg_offset%'")
 if MODE != "none":
     requests.post("http://127.0.0.1:8099/llm_mode", json={"mode": MODE})
 chats = [r["chat_id"] for r in con.execute("SELECT chat_id FROM telegram_links")]
