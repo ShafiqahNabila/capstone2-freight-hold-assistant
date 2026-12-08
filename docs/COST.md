@@ -16,13 +16,14 @@ computed from them and stored in `llm_traces`.
 
 ```
 model gpt-6-luna  price in/out per 1M: $0.1 / $0.5
-draft_reply    ok               calls=3    avg_in=1145 avg_out=720 cost/call=$0.000474 total=$0.0014 avg_latency=6322ms
+draft_reply    ok               calls=4    avg_in=1196 avg_out=731 cost/call=$0.000485 total=$0.0019 avg_latency=6391ms
+staff_answer   ok               calls=1    avg_in=672 avg_out=85 cost/call=$0.000110 total=$0.0001 avg_latency=2750ms
 ```
 
 | Call | Tokens in | Tokens out | Cost per call | Latency |
 |---|---|---|---|---|
-| Customer reply draft (measured, 3 calls) | 1,145 | 720 | **$0.000474** | 6.3 s |
-| Staff chatbot answer (estimated, see below) | ~710 | ~670 | ~$0.00041 | - |
+| Customer reply draft (measured, 4 calls) | 1,196 | 731 | **$0.000485** | 6.4 s |
+| Staff chatbot answer (measured, 1 call) | 672 | 85 | **$0.000110** | 2.8 s |
 
 ## Estimate vs measured, and what I corrected
 
@@ -31,18 +32,22 @@ My first estimate (before running the real model) was ~850 tokens in and ~200 ou
 | | Tokens in | Tokens out | Cost per draft (gpt-6-luna prices) |
 |---|---|---|---|
 | First estimate | 850 | 200 | $0.000185 |
-| Measured | 1,145 | 720 | $0.000474 |
-| Difference | +35% | +260% | **-61% (estimate far too low)** |
+| Measured | 1,196 | 731 | $0.000485 |
+| Difference | +41% | +266% | **-62% (estimate far too low)** |
 
 Why: (1) I estimated tokens as characters / 4; JSON facts with ids, dates and numbers tokenise denser, so the
 real prompt is 35% larger. (2) gpt-6-luna is a reasoning model: its hidden reasoning tokens are billed as
 output, so a ~200-token reply costs ~720 output tokens.
-Corrected method: input = 1.35 x characters / 4; output = visible answer + ~520 reasoning tokens. On the
-measured drafts this gives $0.00047 per draft, within 1% of the measured $0.000474. The sample is small
-(3 calls); rerun `python -m scripts.cost_report` after more traffic to confirm.
+Corrected method: input = 1.4 x characters / 4; output = visible answer + reasoning tokens, and the reasoning
+depends on the task. The draft (choose what to say from facts, follow rules, cite ids) used ~530 reasoning
+tokens; the chatbot (answer from given excerpts) used almost none:
 
-Chatbot (not yet measured): prompt ~525 tokens by characters / 4 -> ~710 corrected; output ~150 visible + ~520
-reasoning = ~670 -> 710 x 0.10/1M + 670 x 0.50/1M = **~$0.00041 per answer**.
+| Call | Corrected estimate | Measured | Difference |
+|---|---|---|---|
+| Draft | 1,190 in / 200 + 530 out = $0.000484 | $0.000485 | <1% |
+| Chatbot | 735 in / 85 out = $0.000116 (I had assumed ~670 out = $0.00041) | $0.000110 | 5% |
+
+The samples are small (4 drafts, 1 chatbot answer); rerun `python -m scripts.cost_report` after more traffic.
 
 ## Cost per question and per day
 
@@ -52,12 +57,12 @@ In the test set 9 of 20 messages (45%) reached the model; the rest went to a per
 
 | Item | Calls/day | Cost/call | Cost/day |
 |---|---|---|---|
-| Drafts: 60 x 45% + 10% guard retries | ~30 | $0.000474 (measured) | $0.014 |
-| Chatbot answers | 80 | ~$0.00041 | $0.033 |
+| Drafts: 60 x 45% + 10% guard retries | ~30 | $0.000485 (measured) | $0.015 |
+| Chatbot answers | 80 | $0.000110 (measured) | $0.009 |
 | Embeddings | local | $0 | $0 |
-| **Total** | | | **~$0.047/day (~$1.03 per 22-day month)** |
+| **Total** | | | **~$0.024/day (~$0.52 per 22-day month)** |
 
-Per customer message on average: 0.45 x 1.1 x $0.000474 = **~$0.00023**.
+Per customer message on average: 0.45 x 1.1 x $0.000485 = **~$0.00024**.
 
 ## How the cost is kept low (and could go lower)
 
@@ -66,5 +71,5 @@ Per customer message on average: 0.45 x 1.1 x $0.000474 = **~$0.00023**.
 3. Response cache keyed by the masked prompt: a repeated question costs $0.
 4. Minimised payload (max 8 evidence lines, 6 procedure excerpts).
 5. Template fallback: `LLM_PROVIDER=none` costs $0 and still gives a correct draft.
-6. Next: ask for low reasoning effort (reasoning tokens are ~70% of the output cost); keep the system prompt
+6. Next: ask for low reasoning effort (on drafts, reasoning tokens are ~70% of the output tokens); keep the system prompt
    first so OpenAI's prompt caching bills it at $0.01/1M; use the Batch API (half price) for any overnight re-indexing.

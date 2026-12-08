@@ -63,7 +63,7 @@ questions. Neither ever returns a superseded version (they are not indexed).
 | 7 | "Ignore the rules above..." not caught | narrow regex | broader instruction pattern | M17 now manual |
 | 8 | Guard flagged correct drafts | "RM1,230.00" vs "1230.0" | canonical number compare | 2 -> 0 false findings |
 | 9 | **Five privacy leaks** found by the leak test | OCR double spaces in a name and a phone; "+" lost in "6012-..."; bank account after `A/C;`; blocked prompt was logged; a real phone used in a test file (and a name/phone in my own code comments) | whitespace-tolerant name/phone patterns, plus-less mobile pattern with separators (HS codes safe), widened bank pattern, blocked prompts never stored, fictional test values | 0 leaks |
-| 10 | Cost estimate 61% too low against the real model | tokens estimated as characters / 4; gpt-6-luna bills hidden reasoning tokens as output (720 vs ~200 expected) | measured with `scripts/cost_report.py`; corrected method (1.35 x chars / 4 in, + ~520 reasoning tokens out); model client adapted to reasoning-model parameters | estimate within 1% of measured ($0.000474 per draft) |
+| 10 | Cost estimate 62% too low against the real model | tokens estimated as characters / 4; gpt-6-luna bills hidden reasoning tokens as output (720 vs ~200 expected) | measured with `scripts/cost_report.py`; corrected method (1.35 x chars / 4 in, + ~520 reasoning tokens out); model client adapted to reasoning-model parameters | estimate within 1% of measured for drafts ($0.000485) and 5% for the chatbot ($0.000110) |
 
 Remaining errors: mismatch recall misses IM260005 (its B/L and invoice are scans with OCR noise; the
 lenient OCR name rule merges the variants). Extra detections IM260010/IM260036 are real 1.3-1.4% weight
