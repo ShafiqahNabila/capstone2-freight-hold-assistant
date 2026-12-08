@@ -171,7 +171,7 @@ Details: [docs/SECURITY_LOAD_HARNESS.md](docs/SECURITY_LOAD_HARNESS.md). Masked 
 
 | Step | Before (minutes) | After (minutes) |
 | --- | --- | --- |
-| Read message, find the job by container/B/L in the job system | 3 | 0 (automatic, ~3 ms measured) |
+| Read message, find the job by container/B/L in the job system | 3 | 0 (automatic) |
 | Check status and container moves | 2 | 0 (automatic) |
 | Search mailbox threads (carrier, customs, customer) | 8 | 0 (linked, conflicts flagged) |
 | Check customs portal / permit status | 5 | 0 (SE16 fields shown) |
@@ -180,16 +180,29 @@ Details: [docs/SECURITY_LOAD_HARNESS.md](docs/SECURITY_LOAD_HARNESS.md). Masked 
 | Find the procedure | 4 | 0 (cited with page link) |
 | *D&D only:* days, tiers, split by cause | *10* | *0 (code)* |
 | Write the reply | 5 | 0 (draft) |
-| Review: read draft, cause and timeline | 0 | 1.5 |
-| Review: open 2-3 cited sources | 0 | 2 |
-| Review: *D&D only* check the table | 0 | *1* |
-| Edit and approve | 0 | 1 |
-| **Total (hold / D&D)** | **37 / 47** | **4.5 / 5.5** |
+| System: build the evidence and the draft (measured, gpt-6-luna) | 0 | 0.1 (6.4 s) |
+| Person: read draft, check cause/timeline/D&D and sources, edit, approve (**measured**) | 0 | hold 1.7 / D&D 1.5 |
+| **Total (hold / D&D)** | **37 / 47** | **1.8 / 1.6** |
 
-Time saved: **32.5 minutes (88%)** per hold question, **41.5 minutes (88%)** per D&D question.
-Assumptions: an experienced executive with all systems open, no phone calls; "before" minutes are estimates of the manual steps.
-"After" system time measured on the prototype ([eval/eval_output.txt](eval/eval_output.txt): 0.003 s per message with templates, plus 6.4 s measured with gpt-6-luna).
-Reviewer minutes measured on 5 tickets: `<fill in: e.g. 3.2, 4.1, 5.0, 3.5, 4.4 (average 4.0)>`.
+Time saved: **35.2 minutes (95%)** per hold question, **45.4 minutes (97%)** per D&D question.
+
+**How "after" was measured (8 Dec 2026):** 4 real customer messages sent to my own Telegram bot; for each ticket a stopwatch ran from opening the ticket to pressing *Approve and send*:
+
+| Ticket | Question | Review time |
+| --- | --- | --- |
+| #11 | Import hold (IM260097, document mismatch) | 2 min 52 s |
+| #15 | Closed export (EX260029, missed cut-off) | 28 s |
+| #13 | D&D (EX260048) | 1 min 25 s |
+| #14 | D&D in Malay, by B/L number (TJMR26860023) | 1 min 40 s |
+
+Averages: hold 1.7 min (#11, #15), D&D 1.5 min (#13, #14), all four 1.6 min (range 28 s to 2 min 52 s).
+One more ticket (#12) went to a person because the model was not sure; writing that manual reply took 54 s, but I used
+a prepared example text, so it is not a fair measure of a manual reply and is left out of the averages.
+
+**Assumptions and limits:** "before" minutes are estimates of the manual steps for an experienced executive with all
+systems open and no phone calls; "after" is measured by me, who knows the tool well, on a small sample (4 tickets), so
+a new user will be slower at first. The 28-second review was a short, simple answer; a careful check of the cited sources
+takes longer, as #11 shows. Even at the slowest measured review (2.9 min) the saving is about 92%.
 
 ## Cost estimate
 
