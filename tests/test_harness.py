@@ -54,6 +54,11 @@ def main():
     t0 = time.time()
     r = run()
     check("slow model -> timeout -> template", "template" in r["prompt_version"] and time.time() - t0 < 20, time.time() - t0)
+    mode("strict")
+    client._compat["reasoning_params"] = False
+    r = run()
+    check("reasoning model (rejects max_tokens/temperature) -> adapts, model draft used",
+          r["status"] == "Pending review" and "template" not in (r["prompt_version"] or ""), r.get("prompt_version"))
     mode("ok")
     try:
         client.chat_json("sys", "call me on +60 19-876 5432", "test", "t1")

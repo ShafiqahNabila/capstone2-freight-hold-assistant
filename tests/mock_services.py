@@ -68,6 +68,9 @@ def chat_completions():
     d = request.get_json()
     user = d["messages"][-1]["content"]
     prompt_tokens = sum(len(m["content"]) for m in d["messages"]) // 4
+    if LLM["mode"] == "strict" and ("max_tokens" in d or "temperature" in d):
+        return jsonify(error={"message": "Unsupported parameter: 'max_tokens' is not supported with this model. "
+                                         "Use 'max_completion_tokens' instead."}), 400
     if LLM["mode"] == "down":
         return jsonify(error="unavailable"), 503
     if LLM["mode"] == "slow":
