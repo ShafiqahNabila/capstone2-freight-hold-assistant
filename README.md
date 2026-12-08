@@ -34,6 +34,8 @@ The tool never reads the legacy database. It uses only what a real user has: the
 
 <paste the https://github.com/user-attachments/... link here, on its own line>
 
+Captioned demo (2:55): a customer message, the drafted reply with its citations and the masked text the model receives, approval and the sent reply, an unlinked sender as the hard case, the reminder e-mail and the staff chatbot. Download copy: [docs/freight-hold-assistant-demo.mp4](docs/freight-hold-assistant-demo.mp4).
+
 ## Architecture
 
 ![Architecture and data flow](docs/architecture.svg)
