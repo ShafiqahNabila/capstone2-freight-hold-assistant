@@ -1,6 +1,6 @@
 # Freight Hold Assistant
 
-Explains to freight operations staff and their customers why a sea-freight shipment at Port Klang is held, delayed or charged demurrage and detention (D&D), with evidence, and drafts Telegram replies that a person approves.
+An AI-assisted tool for a Port Klang freight forwarder that reads the legacy job-system exports, 575 e-mails, the Excel tracker and 474 shipping PDFs (including scans) to tell operations staff and customers why a sea-freight container is held, delayed or charged demurrage and detention (D&D): the most likely cause, the evidence behind it, a timeline and the D&D amount split by cause and party. It turns customers' Telegram questions into drafted replies that cite the company's procedures and are sent only after a staff member approves them, with all personal data masked before any AI model sees it.
 
 - Author: Wan Nurshafiqah Nabila binti Wan Masri
 - Capstone 2 - Selat Bestari Logistics Sdn Bhd (fictional). All data is fictional but treated as real personal data.
@@ -36,46 +36,9 @@ The tool never reads the legacy database. It uses only what a real user has: the
 
 ## Architecture
 
-Sources on the left; everything right of the **privacy gateway** contains masked data only. New parts: everything except the legacy system and the raw files. Longer version: [docs/DESIGN.md](docs/DESIGN.md).
+![Architecture and data flow](docs/architecture.svg)
 
-```mermaid
-flowchart LR
-  subgraph RAW["Raw zone - local only, never in Git, never to a model"]
-    EXP["exports: job list, containers, charges, SE16 tables, REF files"]
-    XL["Ops_Tracker.xlsx"]
-    EML["575 e-mails"]
-    DOC["474 PDFs: text, scans, bundles, ID cards"]
-    CF["company_files: procedures, closed cases, Telegram contacts"]
-  end
-  subgraph GW["PRIVACY GATEWAY - local code"]
-    OCR["Tesseract OCR, rotation fix"]
-    MASK["mask: remove IC/bank/plate, tokenise names, phones, e-mails, addresses"]
-    IMG["image redaction: ID cards, signatures, handwriting"]
-    VAULT[("encrypted vault: token to real value")]
-  end
-  subgraph NEW["New system - masked data only"]
-    ENG["rules + code: linking, cause, timeline, D&D, mismatches"]
-    IDX["search index: current procedures + masked cases"]
-    AGT["agent: injection check, identity, evidence, retrieval"]
-    TK["tickets, outbox, audit log, traces"]
-    WEB["staff web app: review, approve, chatbot"]
-  end
-  LLM["AI model (optional): masked facts in, checked JSON out"]
-  TG["Telegram / simulator"]
-  SMTP["test mailbox"]
-  RAW --> OCR --> MASK --> ENG
-  MASK --- VAULT
-  CF --> MASK --> IDX
-  TG -->|message| AGT
-  ENG --> AGT
-  IDX --> AGT
-  AGT -->|masked facts| LLM -->|checked draft| AGT
-  AGT --> TK --> WEB
-  WEB -->|approved only| TG
-  TK -->|reminder, link only| SMTP
-```
-
-What the model receives (when one is configured): job/B/L/container numbers, dates, the cause code, the responsible party category, up to 8 masked evidence lines, D&D figures and up to 6 procedure excerpts. Never names, contacts, ID numbers, images or raw e-mails/documents.
+Raw data (left) never leaves the PC; it passes the local **privacy gateway** first, so everything in the new system is masked. The AI model receives only masked facts (job/B/L/container numbers, dates, cause code, responsible-party category, up to 8 masked evidence lines, D&D figures, up to 6 procedure excerpts) and returns JSON that is checked before use. Only replies a person approves go back to the customer. More detail, including the assumptions: [docs/DESIGN.md](docs/DESIGN.md). The diagram is drawn by `scripts/draw_architecture.py`.
 
 ## How to run
 

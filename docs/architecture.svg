@@ -1,0 +1,173 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 790" width="1200" height="790" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4a5563"/></marker></defs>
+<rect width="1200" height="790" fill="#ffffff"/>
+<text x="600.0" y="34" font-size="20" font-weight="700" fill="#1d2733" text-anchor="middle">Freight Hold Assistant: architecture and data flow</text>
+<text x="600.0" y="56" font-size="12.5" font-weight="normal" fill="#5f6b7a" text-anchor="middle">Personal data is masked on the PC before anything is stored, indexed or sent to an AI model; a person approves every reply</text>
+<rect x="20" y="74" width="250" height="586" rx="16" fill="#f3f5f8" stroke="#8b97a6" stroke-width="1.2"/>
+<text x="145.0" y="98" font-size="12" font-weight="700" fill="#3d4a5a" text-anchor="middle">EXISTING SOURCES · raw, local only</text>
+<rect x="298" y="74" width="214" height="586" rx="16" fill="#fff5e3" stroke="#d48a00" stroke-width="2.2" stroke-dasharray="7 5"/>
+<text x="405.0" y="98" font-size="12" font-weight="700" fill="#7a4d00" text-anchor="middle">PRIVACY GATEWAY · local code</text>
+<rect x="540" y="74" width="384" height="586" rx="16" fill="#e6f4f2" stroke="#0b6e69" stroke-width="1.2"/>
+<text x="732.0" y="98" font-size="12" font-weight="700" fill="#084c48" text-anchor="middle">NEW SYSTEM · masked data only</text>
+<rect x="976" y="74" width="210" height="586" rx="16" fill="#f2edfb" stroke="#6a4fb8" stroke-width="1.2"/>
+<text x="1081.0" y="98" font-size="12" font-weight="700" fill="#43307d" text-anchor="middle">USERS AND EXTERNAL</text>
+<rect x="34" y="126" width="222" height="66" rx="10" fill="#ffffff" stroke="#8b97a6" stroke-width="1.6"/>
+<rect x="34" y="126" width="5" height="66" rx="2" fill="#8b97a6"/>
+<text x="48" y="148" font-size="13.5" font-weight="700" fill="#3d4a5a" text-anchor="start">Legacy exports</text>
+<text x="48" y="167" font-size="11.5" font-weight="normal" fill="#3b4654" text-anchor="start">job list · containers · charges</text>
+<text x="48" y="183" font-size="11.5" font-weight="normal" fill="#3b4654" text-anchor="start">old formats, cp1252</text>
+<rect x="34" y="204" width="222" height="66" rx="10" fill="#ffffff" stroke="#8b97a6" stroke-width="1.6"/>
+<rect x="34" y="204" width="5" height="66" rx="2" fill="#8b97a6"/>
+<text x="48" y="226" font-size="13.5" font-weight="700" fill="#3d4a5a" text-anchor="start">SE16 tables + REF files</text>
+<text x="48" y="245" font-size="11.5" font-weight="normal" fill="#3b4654" text-anchor="start">customs refs · permits</text>
+<text x="48" y="261" font-size="11.5" font-weight="normal" fill="#3b4654" text-anchor="start">party master (personal data)</text>
+<rect x="34" y="282" width="222" height="66" rx="10" fill="#ffffff" stroke="#8b97a6" stroke-width="1.6"/>
+<rect x="34" y="282" width="5" height="66" rx="2" fill="#8b97a6"/>
+<text x="48" y="304" font-size="13.5" font-weight="700" fill="#3d4a5a" text-anchor="start">Ops_Tracker.xlsx</text>
+<text x="48" y="323" font-size="11.5" font-weight="normal" fill="#3b4654" text-anchor="start">free-text remarks</text>
+<text x="48" y="339" font-size="11.5" font-weight="normal" fill="#3b4654" text-anchor="start">English and Malay</text>
+<rect x="34" y="360" width="222" height="66" rx="10" fill="#ffffff" stroke="#8b97a6" stroke-width="1.6"/>
+<rect x="34" y="360" width="5" height="66" rx="2" fill="#8b97a6"/>
+<text x="48" y="382" font-size="13.5" font-weight="700" fill="#3d4a5a" text-anchor="start">575 e-mails</text>
+<text x="48" y="401" font-size="11.5" font-weight="normal" fill="#3b4654" text-anchor="start">carrier · customs · customer</text>
+<text x="48" y="417" font-size="11.5" font-weight="normal" fill="#3b4654" text-anchor="start">signatures, phone numbers</text>
+<rect x="34" y="438" width="222" height="66" rx="10" fill="#ffffff" stroke="#8b97a6" stroke-width="1.6"/>
+<rect x="34" y="438" width="5" height="66" rx="2" fill="#8b97a6"/>
+<text x="48" y="460" font-size="13.5" font-weight="700" fill="#3d4a5a" text-anchor="start">474 PDFs</text>
+<text x="48" y="479" font-size="11.5" font-weight="normal" fill="#3b4654" text-anchor="start">text · scans · bundles</text>
+<text x="48" y="495" font-size="11.5" font-weight="normal" fill="#3b4654" text-anchor="start">signatures · 9 ID-card copies</text>
+<rect x="34" y="516" width="222" height="66" rx="10" fill="#ffffff" stroke="#8b97a6" stroke-width="1.6"/>
+<rect x="34" y="516" width="5" height="66" rx="2" fill="#8b97a6"/>
+<text x="48" y="538" font-size="13.5" font-weight="700" fill="#3d4a5a" text-anchor="start">Company files</text>
+<text x="48" y="557" font-size="11.5" font-weight="normal" fill="#3b4654" text-anchor="start">procedures (current + old)</text>
+<text x="48" y="573" font-size="11.5" font-weight="normal" fill="#3b4654" text-anchor="start">180 closed cases · chat list</text>
+<text x="145" y="610" font-size="11" font-weight="600" fill="#5f6b7a" text-anchor="middle">Legacy job system: display only,</text>
+<text x="145" y="626" font-size="11" font-weight="600" fill="#5f6b7a" text-anchor="middle">never read directly (no DB access)</text>
+<rect x="312" y="126" width="186" height="90" rx="10" fill="#ffffff" stroke="#d48a00" stroke-width="1.6"/>
+<rect x="312" y="126" width="5" height="90" rx="2" fill="#d48a00"/>
+<text x="326" y="148" font-size="13.5" font-weight="700" fill="#7a4d00" text-anchor="start">Local OCR</text>
+<text x="326" y="167" font-size="11.5" font-weight="normal" fill="#3b4654" text-anchor="start">Tesseract, 4-way rotation</text>
+<text x="326" y="183" font-size="11.5" font-weight="normal" fill="#3b4654" text-anchor="start">bundles split</text>
+<text x="326" y="199" font-size="11.5" font-weight="normal" fill="#3b4654" text-anchor="start">encrypted OCR cache</text>
+<rect x="312" y="234" width="186" height="122" rx="10" fill="#ffffff" stroke="#d48a00" stroke-width="1.6"/>
+<rect x="312" y="234" width="5" height="122" rx="2" fill="#d48a00"/>
+<text x="326" y="256" font-size="13.5" font-weight="700" fill="#7a4d00" text-anchor="start">Masking</text>
+<text x="326" y="275" font-size="11.5" font-weight="normal" fill="#3b4654" text-anchor="start">remove: IC, passport,</text>
+<text x="326" y="291" font-size="11.5" font-weight="normal" fill="#3b4654" text-anchor="start">bank account, vehicle plate</text>
+<text x="326" y="307" font-size="11.5" font-weight="normal" fill="#3b4654" text-anchor="start">tokenise: names, phones,</text>
+<text x="326" y="323" font-size="11.5" font-weight="normal" fill="#3b4654" text-anchor="start">e-mails, addresses</text>
+<text x="326" y="339" font-size="11.5" font-weight="normal" fill="#3b4654" text-anchor="start">customer names → tokens</text>
+<rect x="312" y="376" width="186" height="84" rx="10" fill="#ffffff" stroke="#d48a00" stroke-width="1.6"/>
+<rect x="312" y="376" width="5" height="84" rx="2" fill="#d48a00"/>
+<text x="326" y="398" font-size="13.5" font-weight="700" fill="#7a4d00" text-anchor="start">Token vault</text>
+<text x="326" y="417" font-size="11.5" font-weight="normal" fill="#3b4654" text-anchor="start">encrypted real values</text>
+<text x="326" y="433" font-size="11.5" font-weight="normal" fill="#3b4654" text-anchor="start">staff-only, logged</text>
+<text x="326" y="449" font-size="11.5" font-weight="normal" fill="#3b4654" text-anchor="start">re-identification</text>
+<rect x="312" y="478" width="186" height="84" rx="10" fill="#ffffff" stroke="#d48a00" stroke-width="1.6"/>
+<rect x="312" y="478" width="5" height="84" rx="2" fill="#d48a00"/>
+<text x="326" y="500" font-size="13.5" font-weight="700" fill="#7a4d00" text-anchor="start">Image redaction</text>
+<text x="326" y="519" font-size="11.5" font-weight="normal" fill="#3b4654" text-anchor="start">ID cards blacked out</text>
+<text x="326" y="535" font-size="11.5" font-weight="normal" fill="#3b4654" text-anchor="start">signatures, handwriting</text>
+<text x="326" y="551" font-size="11.5" font-weight="normal" fill="#3b4654" text-anchor="start">images never sent to AI</text>
+<text x="405" y="612" font-size="11" font-weight="600" fill="#7a4d00" text-anchor="middle">Final check before every AI call:</text>
+<text x="405" y="628" font-size="11" font-weight="600" fill="#7a4d00" text-anchor="middle">any phone / e-mail / IC → blocked</text>
+<rect x="554" y="126" width="176" height="126" rx="10" fill="#ffffff" stroke="#0b6e69" stroke-width="1.6"/>
+<rect x="554" y="126" width="5" height="126" rx="2" fill="#0b6e69"/>
+<text x="568" y="148" font-size="13.5" font-weight="700" fill="#084c48" text-anchor="start">Evidence engine</text>
+<text x="568" y="167" font-size="11.5" font-weight="normal" fill="#3b4654" text-anchor="start">rules + plain code</text>
+<text x="568" y="183" font-size="11.5" font-weight="normal" fill="#3b4654" text-anchor="start">link: container &gt; B/L &gt; job</text>
+<text x="568" y="199" font-size="11.5" font-weight="normal" fill="#3b4654" text-anchor="start">cause · timeline · party</text>
+<text x="568" y="215" font-size="11.5" font-weight="normal" fill="#3b4654" text-anchor="start">D&amp;D days and RM by cause</text>
+<text x="568" y="231" font-size="11.5" font-weight="normal" fill="#3b4654" text-anchor="start">document mismatch check</text>
+<rect x="744" y="126" width="166" height="126" rx="10" fill="#ffffff" stroke="#0b6e69" stroke-width="1.6"/>
+<rect x="744" y="126" width="5" height="126" rx="2" fill="#0b6e69"/>
+<text x="758" y="148" font-size="13.5" font-weight="700" fill="#084c48" text-anchor="start">Search index</text>
+<text x="758" y="167" font-size="11.5" font-weight="normal" fill="#3b4654" text-anchor="start">current procedures only</text>
+<text x="758" y="183" font-size="11.5" font-weight="normal" fill="#3b4654" text-anchor="start">masked closed cases</text>
+<text x="758" y="199" font-size="11.5" font-weight="normal" fill="#3b4654" text-anchor="start">(history, flagged)</text>
+<text x="758" y="215" font-size="11.5" font-weight="normal" fill="#3b4654" text-anchor="start">meaning + keyword search</text>
+<text x="758" y="231" font-size="11.5" font-weight="normal" fill="#3b4654" text-anchor="start">page-level citations</text>
+<rect x="554" y="278" width="356" height="96" rx="10" fill="#ffffff" stroke="#0b6e69" stroke-width="1.6"/>
+<rect x="554" y="278" width="5" height="96" rx="2" fill="#0b6e69"/>
+<text x="568" y="300" font-size="13.5" font-weight="700" fill="#084c48" text-anchor="start">Ticket agent</text>
+<text x="568" y="319" font-size="11.5" font-weight="normal" fill="#3b4654" text-anchor="start">injection check → linked customer? → owns the job?</text>
+<text x="568" y="335" font-size="11.5" font-weight="normal" fill="#3b4654" text-anchor="start">→ evidence → procedures → draft → output guard</text>
+<text x="568" y="351" font-size="11.5" font-weight="normal" fill="#3b4654" text-anchor="start">no support → manual hand-over with a reason</text>
+<rect x="554" y="400" width="176" height="96" rx="10" fill="#ffffff" stroke="#0b6e69" stroke-width="1.6"/>
+<rect x="554" y="400" width="5" height="96" rx="2" fill="#0b6e69"/>
+<text x="568" y="422" font-size="13.5" font-weight="700" fill="#084c48" text-anchor="start">Tickets + audit log</text>
+<text x="568" y="441" font-size="11.5" font-weight="normal" fill="#3b4654" text-anchor="start">exactly-once intake</text>
+<text x="568" y="457" font-size="11.5" font-weight="normal" fill="#3b4654" text-anchor="start">outbox: one send/ticket</text>
+<text x="568" y="473" font-size="11.5" font-weight="normal" fill="#3b4654" text-anchor="start">who asked, approved, sent</text>
+<rect x="744" y="400" width="166" height="96" rx="10" fill="#ffffff" stroke="#0b6e69" stroke-width="1.6"/>
+<rect x="744" y="400" width="5" height="96" rx="2" fill="#0b6e69"/>
+<text x="758" y="422" font-size="13.5" font-weight="700" fill="#084c48" text-anchor="start">Reminder worker</text>
+<text x="758" y="441" font-size="11.5" font-weight="normal" fill="#3b4654" text-anchor="start">one e-mail per ticket</text>
+<text x="758" y="457" font-size="11.5" font-weight="normal" fill="#3b4654" text-anchor="start">after N minutes</text>
+<text x="758" y="473" font-size="11.5" font-weight="normal" fill="#3b4654" text-anchor="start">survives a restart</text>
+<rect x="554" y="522" width="356" height="104" rx="10" fill="#ffffff" stroke="#0b6e69" stroke-width="1.6"/>
+<rect x="554" y="522" width="5" height="104" rx="2" fill="#0b6e69"/>
+<text x="568" y="544" font-size="13.5" font-weight="700" fill="#084c48" text-anchor="start">Staff web app</text>
+<text x="568" y="563" font-size="11.5" font-weight="normal" fill="#3b4654" text-anchor="start">roles checked on the server:</text>
+<text x="568" y="579" font-size="11.5" font-weight="normal" fill="#3b4654" text-anchor="start">ops · supervisor · admin</text>
+<text x="568" y="595" font-size="11.5" font-weight="normal" fill="#3b4654" text-anchor="start">review, edit, approve or reject every reply</text>
+<text x="568" y="611" font-size="11.5" font-weight="normal" fill="#3b4654" text-anchor="start">read-only staff chatbot · supervisor dashboard</text>
+<rect x="990" y="126" width="182" height="96" rx="10" fill="#ffffff" stroke="#6a4fb8" stroke-width="1.6"/>
+<rect x="990" y="126" width="5" height="96" rx="2" fill="#6a4fb8"/>
+<text x="1004" y="148" font-size="13.5" font-weight="700" fill="#43307d" text-anchor="start">Customer (Telegram)</text>
+<text x="1004" y="167" font-size="11.5" font-weight="normal" fill="#3b4654" text-anchor="start">simulator or real bot</text>
+<text x="1004" y="183" font-size="11.5" font-weight="normal" fill="#3b4654" text-anchor="start">details only for the</text>
+<text x="1004" y="199" font-size="11.5" font-weight="normal" fill="#3b4654" text-anchor="start">linked customer's jobs</text>
+<rect x="990" y="272" width="182" height="104" rx="10" fill="#ffffff" stroke="#6a4fb8" stroke-width="1.6"/>
+<rect x="990" y="272" width="5" height="104" rx="2" fill="#6a4fb8"/>
+<text x="1004" y="294" font-size="13.5" font-weight="700" fill="#43307d" text-anchor="start">AI model (optional)</text>
+<text x="1004" y="313" font-size="11.5" font-weight="normal" fill="#3b4654" text-anchor="start">gpt-6-luna, outside MY</text>
+<text x="1004" y="329" font-size="11.5" font-weight="normal" fill="#3b4654" text-anchor="start">gets masked facts only</text>
+<text x="1004" y="345" font-size="11.5" font-weight="normal" fill="#3b4654" text-anchor="start">returns JSON, checked</text>
+<text x="1004" y="361" font-size="11.5" font-weight="normal" fill="#3b4654" text-anchor="start">fallback: templates</text>
+<rect x="990" y="400" width="182" height="96" rx="10" fill="#ffffff" stroke="#6a4fb8" stroke-width="1.6"/>
+<rect x="990" y="400" width="5" height="96" rx="2" fill="#6a4fb8"/>
+<text x="1004" y="422" font-size="13.5" font-weight="700" fill="#43307d" text-anchor="start">Test mailbox (SMTP)</text>
+<text x="1004" y="441" font-size="11.5" font-weight="normal" fill="#3b4654" text-anchor="start">reminder e-mails</text>
+<text x="1004" y="457" font-size="11.5" font-weight="normal" fill="#3b4654" text-anchor="start">ticket link only,</text>
+<text x="1004" y="473" font-size="11.5" font-weight="normal" fill="#3b4654" text-anchor="start">no customer data</text>
+<rect x="990" y="522" width="182" height="104" rx="10" fill="#ffffff" stroke="#6a4fb8" stroke-width="1.6"/>
+<rect x="990" y="522" width="5" height="104" rx="2" fill="#6a4fb8"/>
+<text x="1004" y="544" font-size="13.5" font-weight="700" fill="#43307d" text-anchor="start">Staff</text>
+<text x="1004" y="563" font-size="11.5" font-weight="normal" fill="#3b4654" text-anchor="start">operations executive</text>
+<text x="1004" y="579" font-size="11.5" font-weight="normal" fill="#3b4654" text-anchor="start">supervisor</text>
+<text x="1004" y="595" font-size="11.5" font-weight="normal" fill="#3b4654" text-anchor="start">admin</text>
+<path d="M256,171 H312" fill="none" stroke="#4a5563" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M256,295 H312" fill="none" stroke="#4a5563" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M256,520 H312" fill="none" stroke="#4a5563" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M405,356 V376" fill="none" stroke="#4a5563" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#a)"/>
+<text x="450" y="370" font-size="10.5" font-weight="600" fill="#7a4d00" text-anchor="middle">real values</text>
+<path d="M498,190 H554" fill="none" stroke="#4a5563" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="526" y="182" font-size="10.5" font-weight="600" fill="#4a5563" text-anchor="middle">masked</text>
+<path d="M498,112 H827 V126" fill="none" stroke="#4a5563" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="660" y="108" font-size="10.5" font-weight="600" fill="#4a5563" text-anchor="middle">masked chunks</text>
+<path d="M642,252 V278" fill="none" stroke="#4a5563" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M827,252 V278" fill="none" stroke="#4a5563" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M990,174 H950 V302 H910" fill="none" stroke="#4a5563" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="944" y="242" font-size="10.5" font-weight="600" fill="#4a5563" text-anchor="middle" transform="rotate(-90 944 242)">message</text>
+<path d="M910,318 H990" fill="none" stroke="#4a5563" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="950" y="310" font-size="10.5" font-weight="600" fill="#4a5563" text-anchor="middle">masked facts</text>
+<path d="M990,356 H910" fill="none" stroke="#4a5563" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="950" y="370" font-size="10.5" font-weight="600" fill="#4a5563" text-anchor="middle">checked draft</text>
+<path d="M642,374 V400" fill="none" stroke="#4a5563" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M642,496 V522" fill="none" stroke="#4a5563" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M730,448 H744" fill="none" stroke="#4a5563" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M910,448 H990" fill="none" stroke="#4a5563" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M910,574 H990" fill="none" stroke="#4a5563" stroke-width="1.8" marker-end="url(#a)" marker-start="url(#a)"/>
+<path d="M910,612 H1182 Q1192,612 1192,602 V182 Q1192,172 1182,172 H1172" fill="none" stroke="#0b6e69" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="1182" y="400" font-size="10.5" font-weight="600" fill="#0b6e69" text-anchor="middle" transform="rotate(90 1182 400)">approved replies only</text>
+<rect x="40" y="699" width="16" height="14" rx="3" fill="#f3f5f8" stroke="#8b97a6" stroke-width="1.5"/>
+<text x="64" y="710" font-size="12" font-weight="normal" fill="#3b4654" text-anchor="start">Existing data (raw, stays on the PC)</text>
+<rect x="330" y="699" width="16" height="14" rx="3" fill="#fff5e3" stroke="#d48a00" stroke-width="1.5"/>
+<text x="354" y="710" font-size="12" font-weight="normal" fill="#3b4654" text-anchor="start">Privacy gateway (runs locally)</text>
+<rect x="620" y="699" width="16" height="14" rx="3" fill="#e6f4f2" stroke="#0b6e69" stroke-width="1.5"/>
+<text x="644" y="710" font-size="12" font-weight="normal" fill="#3b4654" text-anchor="start">New system (masked data only)</text>
+<rect x="910" y="699" width="16" height="14" rx="3" fill="#f2edfb" stroke="#6a4fb8" stroke-width="1.5"/>
+<text x="934" y="710" font-size="12" font-weight="normal" fill="#3b4654" text-anchor="start">Users and external services</text>
+<text x="600.0" y="744" font-size="12" font-weight="600" fill="#3b4654" text-anchor="middle">Code does the facts, links and arithmetic; the AI only words the reply from masked facts and is checked; nothing is sent without a person's approval.</text>
+</svg>
