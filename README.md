@@ -188,17 +188,17 @@ Details: [docs/SECURITY_LOAD_HARNESS.md](docs/SECURITY_LOAD_HARNESS.md). Masked 
 
 Time saved: **32.5 minutes (88%)** per hold question, **41.5 minutes (88%)** per D&D question.
 Assumptions: an experienced executive with all systems open, no phone calls; "before" minutes are estimates of the manual steps.
-"After" system time measured on the prototype ([eval/eval_output.txt](eval/eval_output.txt): 0.003 s per message with templates, plus ~2-4 s with a cloud model).
+"After" system time measured on the prototype ([eval/eval_output.txt](eval/eval_output.txt): 0.003 s per message with templates, plus 6.3 s measured with gpt-6-luna).
 Reviewer minutes measured on 5 tickets: `<fill in: e.g. 3.2, 4.1, 5.0, 3.5, 4.4 (average 4.0)>`.
 
 ## Cost estimate
 
-- Model: OpenAI **gpt-4.1-mini**, $0.40 / $1.60 per 1M input / output tokens (cheaper option: Gemini 2.5 Flash-Lite, $0.10 / $0.40); prices and sources with dates in [docs/COST.md](docs/COST.md).
-- Tokens: draft ~850 in / ~200 out; chatbot ~525 in / ~150 out; embeddings local ($0).
-- Cost: **$0.00066 per draft**, $0.00045 per chatbot answer, ~$0.00033 per customer message (only messages that pass the checks reach the model).
-- Per day at 60 customer messages + 80 chatbot questions: **~$0.06** (~$1.30 per month).
-- Measured after the demo with `python -m scripts.cost_report`: `<fill in>`.
-- Kept low by: code does facts and arithmetic, manual cases skip the model, cache, minimised payload, template fallback.
+- Model: OpenAI **gpt-6-luna**, $0.10 / $0.50 per 1M input / output tokens (OpenAI pricing page, checked 8 Dec 2026); sources in [docs/COST.md](docs/COST.md).
+- **Measured** (`python -m scripts.cost_report`): 3 drafts, 1,145 tokens in / 720 out on average (output includes the model's reasoning tokens), **$0.000474 per draft**, 6.3 s.
+- My first estimate (850 in / 200 out, $0.000185) was 61% too low: denser tokens than characters / 4 and hidden reasoning tokens. The corrected method is within 1% of the measured cost.
+- Chatbot answer: ~$0.00041 (estimated with the corrected method).
+- Per day at 60 customer messages (45% reach the model) + 80 chatbot questions: **~$0.047** (~$1.03 per month).
+- Kept low by: code does facts and arithmetic, manual cases skip the model, cache, minimised payload, template fallback; next: low reasoning effort and prompt caching.
 
 ## Evaluation
 
